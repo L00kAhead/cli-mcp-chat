@@ -76,7 +76,27 @@ def format_document(
     return [base.UserMessage(prompt)]
 
 
-# TODO: Write a prompt to summarize a doc
+@mcp.prompt(
+    name="summarize",
+    description="Summarize the contents of the document in Markdown format.",
+)
+def summarize_document(
+    doc_id: str = Field(description="Id of the document to format"),
+) -> list[base.Message]:
+    
+    prompt = f"""
+    Your goal is to summarize a document concisely in Markdown format.
+
+    The id of the document you need to summarize is:
+    <document_id>
+    {doc_id}
+    </document_id>
+
+    Create a brief summary that captures the key points. Use headers, bullet points, and tables as needed. Keep the summary concise while preserving the meaning.
+    Use the 'edit_document' tool to replace the document content with your summary. After editing, respond with the final summarized version. Don't explain your changes.
+    """
+    
+    return [base.UserMessage(prompt)]
 
 
 if __name__ == "__main__":
